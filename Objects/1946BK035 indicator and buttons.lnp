@@ -1,0 +1,10 @@
+--cpu=Cortex-M4.fp.sp
+".\objects\main.o"
+".\objects\bsp.o"
+".\objects\startup_k1921vk035.o"
+".\objects\system_k1921vk035.o"
+".\objects\flash_storage.o"
+--strict --scatter ".\Objects\1946BK035 indicator and buttons.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\1946BK035 indicator and buttons.map" -o ".\Objects\1946BK035 indicator and buttons.axf"

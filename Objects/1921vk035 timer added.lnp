@@ -1,0 +1,11 @@
+--cpu=Cortex-M4.fp.sp
+".\objects\main.o"
+".\objects\bsp.o"
+".\objects\startup_k1921vk035.o"
+".\objects\system_k1921vk035.o"
+".\objects\flash_storage.o"
+".\objects\temp_sensor.o"
+--strict --scatter ".\Objects\1921vk035 timer added.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\1921vk035 timer added.map" -o ".\Objects\1921vk035 timer added.axf"

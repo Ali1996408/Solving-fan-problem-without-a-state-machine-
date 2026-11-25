@@ -1,0 +1,195 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.39.0.0
+Copyright (C) 2023 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: Ali 123, hlab, LIC=585FJ-U96D4-CXHU6-D1UK9-Q46U4-TQSS8
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.39.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.21
+Assembler:       Armasm.exe V6.21
+Linker/Locator:  ArmLink.exe V6.21
+Library Manager: ArmAr.exe V6.21
+Hex Converter:   FromElf.exe V6.21
+CPU DLL:         SARMCM3.DLL V5.39.0.0
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.2.0.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+C:\Users\123\OneDrive\Documents\Biotechsys_projects\1921ÂÊ035 adc button indicator\1946BK035 adc indicator and buttons.uvprojx
+Project File Date:  11/12/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.21', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'Target 1'
+temp_sensor.c(1): warning: In file included from...
+./temp_sensor.h(8): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+    8 | #define TEMP_STATE_UNDER    1  /* Below 0<B0>C */
+      |                                          ^
+./temp_sensor.h(9): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+    9 | #define TEMP_STATE_OVER     2  /* Above 50<B0>C */
+      |                                           ^
+temp_sensor.c(2): warning: In file included from...
+./bsp.h(4): warning: In file included from...
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(904): warning: padding size of '_RCU_UARTCFG_UARTCFG_bits' with 2 bits to alignment boundary [-Wpadded]
+  904 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(528): warning: padding size of '_RCU_OSICFG_bits' with 6 bits to alignment boundary [-Wpadded]
+  528 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1234): warning: padding size of '_PMU_CFG_bits' with 31 bits to alignment boundary [-Wpadded]
+ 1234 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1428): warning: padding size of '_TMR_CTRL_bits' with 28 bits to alignment boundary [-Wpadded]
+ 1428 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1809): warning: padding size of '_ADC_SEQ_SRQSEL_bits' with 18 bits to alignment boundary [-Wpadded]
+ 1809 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1994): warning: padding size of '_ADC_DC_DCTL_bits' with 7 bits to alignment boundary [-Wpadded]
+ 1994 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(2096): warning: padding size of '_ADC_CHCTL_CHCTL_bits' with 3 bits to alignment boundary [-Wpadded]
+ 2096 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1832): warning: padding size of '_ADC_SEQ_SRQCTL_bits' with 20 bits to alignment boundary [-Wpadded]
+ 1832 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1861): warning: padding size of '_ADC_SEQ_SRQSTAT_bits' with 23 bits to alignment boundary [-Wpadded]
+ 1861 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1876): warning: padding size of '_ADC_SEQ_SDMACTL_bits' with 21 bits to alignment boundary [-Wpadded]
+ 1876 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1901): warning: padding size of '_ADC_SEQ_SCCTL_bits' with 1 byte to alignment boundary [-Wpadded]
+ 1901 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1919): warning: padding size of '_ADC_SEQ_SCVAL_bits' with 7 bits to alignment boundary [-Wpadded]
+ 1919 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1937): warning: padding size of '_ADC_SEQ_SDC_bits' with 28 bits to alignment boundary [-Wpadded]
+ 1937 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1972): warning: padding size of '_ADC_SEQ_SFLOAD_bits' with 26 bits to alignment boundary [-Wpadded]
+ 1972 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1983): warning: padding size of '_ADC_SEQ_SFIFO_bits' with 20 bits to alignment boundary [-Wpadded]
+ 1983 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(2056): warning: padding size of '_ADC_DC_DCMP_bits' with 4 bits to alignment boundary [-Wpadded]
+ 2056 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(2071): warning: padding size of '_ADC_DC_DDATA_bits' with 20 bits to alignment boundary [-Wpadded]
+ 2071 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(1535): warning: padding size of '_ADC_SEQEN_bits' with 30 bits to alignment boundary [-Wpadded]
+ 1535 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(4739): warning: padding size of '_GPIO_MASKLB_MASKLB_bits' with 3 bytes to alignment boundary [-Wpadded]
+ 4739 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(4750): warning: padding size of '_GPIO_MASKHB_MASKHB_bits' with 2 bytes to alignment boundary [-Wpadded]
+ 4750 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(4616): warning: padding size of '_GPIO_LOCKSTAT_bits' with 31 bits to alignment boundary [-Wpadded]
+ 4616 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(2258): warning: padding size of '_GPIO_DATA_bits' with 2 bytes to alignment boundary [-Wpadded]
+ 2258 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(4958): warning: padding size of '_UART_DR_bits' with 20 bits to alignment boundary [-Wpadded]
+ 4958 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(5344): warning: padding size of '_DMA_STATUS_bits' with 11 bits to alignment boundary [-Wpadded]
+ 5344 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(7494): warning: padding size of '_PWM_TBCTL_bits' with 15 bits to alignment boundary [-Wpadded]
+ 7494 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(8646): warning: padding size of '_SPI_CR0_bits' with 2 bytes to alignment boundary [-Wpadded]
+ 8646 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(8898): warning: padding size of '_I2C_SDA_bits' with 3 bytes to alignment boundary [-Wpadded]
+ 8898 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9242): warning: padding size of '_CAN_LIST_LIST_bits' with 7 bits to alignment boundary [-Wpadded]
+ 9242 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9273): warning: padding size of '_CAN_MSID_MSID_bits' with 3 bytes to alignment boundary [-Wpadded]
+ 9273 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9342): warning: padding size of '_CAN_Node_NCR_bits' with 23 bits to alignment boundary [-Wpadded]
+ 9342 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9375): warning: padding size of '_CAN_Node_NSR_bits' with 21 bits to alignment boundary [-Wpadded]
+ 9375 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9422): warning: padding size of '_CAN_Node_NIPR_bits' with 2 bytes to alignment boundary [-Wpadded]
+ 9422 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9442): warning: padding size of '_CAN_Node_NPCR_bits' with 23 bits to alignment boundary [-Wpadded]
+ 9442 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9457): warning: padding size of '_CAN_Node_NBTR_bits' with 2 bytes to alignment boundary [-Wpadded]
+ 9457 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9480): warning: padding size of '_CAN_Node_NECNT_bits' with 6 bits to alignment boundary [-Wpadded]
+ 9480 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9503): warning: padding size of '_CAN_Node_NFCR_bits' with 1 byte to alignment boundary [-Wpadded]
+ 9503 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9167): warning: padding size of '_CAN_CLC_bits' with 30 bits to alignment boundary [-Wpadded]
+ 9167 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9806): warning: padding size of '_CANMSG_Msg_MOCTR_bits' with 4 bits to alignment boundary [-Wpadded]
+ 9806 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9636): warning: padding size of '_CANMSG_Msg_MOFCR_bits' with 4 bits to alignment boundary [-Wpadded]
+ 9636 | typedef struct {
+      |         ^
+C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include\K1921VK035.h(9735): warning: padding size of '_CANMSG_Msg_MOAMR_bits' with 2 bits to alignment boundary [-Wpadded]
+ 9735 | typedef struct {
+      |         ^
+temp_sensor.c(38): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   38 |     float average_diff = sum_diff / (float)valid_samples;
+      |           ^
+temp_sensor.c(63): warning: no newline at end of file [-Wnewline-eof]
+   63 | }
+      |  ^
+44 warnings generated.
+compiling temp_sensor.c...
+linking...
+Program Size: Code=3634 RO-data=386 RW-data=8 ZI-data=1640  
+".\Objects\1921vk035 adc button indicator.axf" - 0 Error(s), 44 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.9.0.pack
+                ARM::CMSIS@5.9.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.6.0
+
+Package Vendor: NIIET
+                http://www.keil.com/pack/NIIET.K1921VK035_DFP.2.0.5.pack
+                NIIET::K1921VK035_DFP@2.0.5
+                NIIET K1921VK035 Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_Target_1
+  C:/Users/123/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include
+  C:/Users/123/AppData/Local/Arm/Packs/NIIET/K1921VK035_DFP/2.0.5/Device/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@5.6.0
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>

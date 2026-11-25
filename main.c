@@ -1,0 +1,153 @@
+#include "bsp.h"
+#include "flash_storage.h"
+#include "temp_sensor.h"
+
+static void Delay(volatile uint32_t t)
+{
+    while(t--)
+    {
+        __NOP();
+    }
+}
+int main(void)
+{
+    uint16_t SetPoint;
+    uint16_t saved_setpoint;
+    uint8_t  last_enter = 1;      
+    uint32_t adc_timer = 0;
+    uint16_t ActualTemp = 0;
+
+    /* 1. Initialize hardware */
+    BSP_Init();
+    BSP_ADC_Init();     /* Initialize the ADC hardware */
+   // TempSensor_Init();  /* Initialize the temperature math */
+    BSP_DisplayTimerInit();
+
+    /* Initialize PA7 as Output for the Error LED */
+    RCU->HCLKCFG_bit.GPIOAEN = 1; 
+    GPIOA->DENSET = (1 << 7);     
+    GPIOA->OUTENSET = (1 << 7);   
+    GPIOA->DATAOUTCLR = (1 << 7); /* Start with LED OFF */
+
+    /* 2. Load setpoint from flash */
+    SetPoint = Flash_ReadSetpoint();
+
+    if (SetPoint < 20 || SetPoint > 380)   
+    {
+        SetPoint = 200;                    
+    }
+
+    saved_setpoint = SetPoint;             
+
+       while(1)
+    {
+			
+		
+	
+        /* 1. Periodic Temperature Update */
+        adc_timer++;
+        if (adc_timer >= 1000) 
+        {
+            adc_timer = 0;
+            TempSensor_Update(); 
+            ActualTemp = (uint16_t)(TempSensor_GetTempFloat());
+        }
+        
+        /* 2. Always get the latest state */
+        uint8_t temp_state = TempSensor_GetState();
+
+               if (temp_state != TEMP_STATE_OK)
+        {
+            GPIOA->DATAOUTSET = (1 << 7); 
+            GPIOA->DATAOUTCLR = HEAT_PIN_MSK; 
+            GPIOA->DATAOUTCLR = COOL_PIN_MSK; 
+
+            if (BSP_ButtonEnter_Read() == 0) {
+                BSP_DisplayNumber(SetPoint);
+                BSP_DisplayTask(); /* Draw setpoint normally */
+            } else {
+                BSP_DisplayDashes(); /* Draw dashes natively */
+            }
+        }
+        else
+        {
+            GPIOA->DATAOUTCLR = (1 << 7); 
+
+            if(ActualTemp < SetPoint) {
+                GPIOA->DATAOUTSET = HEAT_PIN_MSK;
+                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+            }
+            else if(ActualTemp > SetPoint) {
+                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+                GPIOA->DATAOUTSET = COOL_PIN_MSK;
+            }
+            else {
+                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+            }
+
+            if (BSP_ButtonEnter_Read() == 0) {
+                BSP_DisplayNumber(SetPoint);                  
+            } 
+            else {
+                BSP_DisplayNumber(ActualTemp);      
+            }
+            BSP_DisplayTask(); /* Draw numbers normally */
+        }
+				
+        /* Always run the multiplexing for the display */
+        //BSP_DisplayTask();
+
+        /* 4. Button Logic */
+        if(BSP_ButtonEnter_Read() == 0)
+        {
+           
+                if(BSP_ButtonInc_Read() == 0)
+                {
+                    if(SetPoint < 380) SetPoint++;
+
+                    while(BSP_ButtonInc_Read() == 0)
+                    {
+                        BSP_DisplayNumber(SetPoint);
+                        BSP_DisplayTask();
+                        for(volatile uint32_t d = 0; d < 500000; d++) {
+                            if((d & 0x01FF) == 0) BSP_DisplayTask();
+                            __NOP();
+                        }
+                        if(BSP_ButtonInc_Read() == 0 && SetPoint < 380) SetPoint++;
+                    }
+                }
+                else if(BSP_ButtonDec_Read() != 0)
+                {
+                    if(SetPoint > 20) SetPoint--;
+                    while(BSP_ButtonDec_Read() != 0)
+                    {
+                        BSP_DisplayNumber(SetPoint);
+                        BSP_DisplayTask();
+                        for(volatile uint32_t d = 0; d < 500000; d++) {
+                            if((d & 0x01FF) == 0) BSP_DisplayTask();
+                            __NOP();
+                        }
+                        if(BSP_ButtonDec_Read() != 0 && SetPoint > 20) SetPoint--;
+                    }
+                }
+            }
+        
+
+        /* 5. Save to Flash */
+        {
+            uint8_t enter_now = (BSP_ButtonEnter_Read() == 0);
+            if (last_enter && !enter_now && SetPoint != saved_setpoint)
+            {
+                __disable_irq();
+                Flash_WriteSetpoint(SetPoint);
+                __enable_irq();
+                saved_setpoint = SetPoint;
+            }
+            last_enter = enter_now;
+        } 
+				
+				Delay(10000);
+				
+    }
+}
