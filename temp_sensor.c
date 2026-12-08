@@ -36,8 +36,8 @@ void TempSensor_Update(void)
     }
 
     float average_diff = sum_diff / (float)valid_samples;
-    //float calculated_temp = (-0.493f * average_diff - 2.7f + 3.0f - 0.5f-3.0f) * 10.0f; //Kamera inkubirovanie sistemni block nomer 3
-      float calculated_temp = (-0.493f * average_diff - 2.7f + 3.0f - 0.5f-2.5f) * 10.0f; //Kamera khraneia sistemni block nomer 3
+    float calculated_temp = (-0.493f * average_diff - 2.7f + 3.0f - 0.5f-2.5f) * 10.0f; //Kamera inkubirovanie sistemni block nomer 3
+   // float calculated_temp = (-0.493f * average_diff - 2.7f + 3.0f - 0.5f-2.5f) * 10.0f; //Kamera khraneia sistemni block nomer 3
   
     static float smoothed_temp = 200.0f;
     smoothed_temp = (smoothed_temp * 0.5f) + (calculated_temp * 0.5f);

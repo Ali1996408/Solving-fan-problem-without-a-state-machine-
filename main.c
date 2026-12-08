@@ -1,3 +1,14 @@
+/*
+ * Startup workaround for fan regulator.
+ *
+ * At power-up TEMP_STATE_OK is not yet reached.
+ * A temporary cooling request is applied to provide
+ * startup load for the 9V fan regulator.
+ *
+ * fan_started prevents this sequence from running again
+ * if the temperature sensor is disconnected later.
+ */
+
 #include "bsp.h"
 #include "flash_storage.h"
 #include "temp_sensor.h"
@@ -9,6 +20,8 @@ static void Delay(volatile uint32_t t)
         __NOP();
     }
 }
+
+
 int main(void)
 {
     uint16_t SetPoint;
@@ -16,6 +29,10 @@ int main(void)
     uint8_t  last_enter = 1;      
     uint32_t adc_timer = 0;
     uint16_t ActualTemp = 0;
+    uint8_t fan_started = 0;
+	static uint32_t startup_counter = 0;
+
+	
 
     /* 1. Initialize hardware */
     BSP_Init();
@@ -37,13 +54,17 @@ int main(void)
         SetPoint = 200;                    
     }
 
-    saved_setpoint = SetPoint;             
+    saved_setpoint = SetPoint;      
+
+ 
 
        while(1)
     {
 			
-		
-	
+
+
+ 
+			
         /* 1. Periodic Temperature Update */
         adc_timer++;
         if (adc_timer >= 1000) 
@@ -56,19 +77,30 @@ int main(void)
         /* 2. Always get the latest state */
         uint8_t temp_state = TempSensor_GetState();
 
-               if (temp_state != TEMP_STATE_OK)
-        {
-            GPIOA->DATAOUTSET = (1 << 7); 
-            GPIOA->DATAOUTCLR = HEAT_PIN_MSK; 
-            GPIOA->DATAOUTCLR = COOL_PIN_MSK; 
+               if(temp_state != TEMP_STATE_OK)
+{
+    GPIOA->DATAOUTSET = (1 << 7);
 
-            if (BSP_ButtonEnter_Read() == 0) {
-                BSP_DisplayNumber(SetPoint);
-                BSP_DisplayTask(); /* Draw setpoint normally */
-            } else {
-                BSP_DisplayDashes(); /* Draw dashes natively */
-            }
+    if(fan_started == 0)
+    {
+        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+        GPIOA->DATAOUTSET = COOL_PIN_MSK;
+
+        startup_counter++;
+
+        if(startup_counter > 10000)
+        {
+            GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+            fan_started = 1;
         }
+    }
+    else
+    {
+        /* Real sensor fault */
+        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+        GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+    }
+}
         else
         {
             GPIOA->DATAOUTCLR = (1 << 7); 
