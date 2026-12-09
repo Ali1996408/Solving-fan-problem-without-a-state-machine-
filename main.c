@@ -13,6 +13,16 @@
 #include "flash_storage.h"
 #include "temp_sensor.h"
 
+
+typedef enum
+{
+    STATE_STARTUP,
+    STATE_NORMAL,
+    STATE_SENSOR_ERROR,
+ //   STATE_EDIT_SETPOINT
+} SystemState_t;
+
+
 static void Delay(volatile uint32_t t)
 {
     while(t--)
@@ -29,8 +39,9 @@ int main(void)
     uint8_t  last_enter = 1;      
     uint32_t adc_timer = 0;
     uint16_t ActualTemp = 0;
-    uint8_t fan_started = 0;
+//    uint8_t fan_started = 0;
 	static uint32_t startup_counter = 0;
+	SystemState_t State = STATE_STARTUP;
 
 	
 
@@ -61,76 +72,160 @@ int main(void)
        while(1)
     {
 			
-
-
- 
 			
-        /* 1. Periodic Temperature Update */
+     /* 1. Periodic Temperature Update */
+     /* 2. Always get the latest state */
+
+			uint8_t temp_state = TempSensor_GetState();
         adc_timer++;
         if (adc_timer >= 1000) 
         {
             adc_timer = 0;
             TempSensor_Update(); 
             ActualTemp = (uint16_t)(TempSensor_GetTempFloat());
-        }
-        
-        /* 2. Always get the latest state */
-        uint8_t temp_state = TempSensor_GetState();
-
-               if(temp_state != TEMP_STATE_OK)
+        } 
+       
+switch(State)
 {
-    GPIOA->DATAOUTSET = (1 << 7);
+    case STATE_STARTUP:
+			
+		 GPIOA->DATAOUTSET = COOL_PIN_MSK;
 
-    if(fan_started == 0)
+    startup_counter++;
+
+    if(startup_counter > 10000)
     {
-        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
-        GPIOA->DATAOUTSET = COOL_PIN_MSK;
-
-        startup_counter++;
-
-        if(startup_counter > 10000)
-        {
-            GPIOA->DATAOUTCLR = COOL_PIN_MSK;
-            fan_started = 1;
-        }
-    }
-    else
-    {
-        /* Real sensor fault */
-        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
         GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+        State = STATE_NORMAL;
     }
+        break;
+
+    case STATE_NORMAL:
+			
+		
+			    GPIOA->DATAOUTCLR = (1 << 7);
+		
+		if(temp_state != TEMP_STATE_OK)
+    {
+        State = STATE_SENSOR_ERROR;
+              break;
+
+    }
+		if(ActualTemp < SetPoint) {
+    GPIOA->DATAOUTSET = HEAT_PIN_MSK;
+    GPIOA->DATAOUTCLR = COOL_PIN_MSK;
 }
-        else
-        {
-            GPIOA->DATAOUTCLR = (1 << 7); 
+else if(ActualTemp > SetPoint) {
+    GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+    GPIOA->DATAOUTSET = COOL_PIN_MSK;
+}
+else {
+    GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+    GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+}
 
-            if(ActualTemp < SetPoint) {
-                GPIOA->DATAOUTSET = HEAT_PIN_MSK;
-                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
-            }
-            else if(ActualTemp > SetPoint) {
-                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
-                GPIOA->DATAOUTSET = COOL_PIN_MSK;
-            }
-            else {
-                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
-                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
-            }
+if (BSP_ButtonEnter_Read() == 0)
+{
+    BSP_DisplayNumber(SetPoint);
+}
+else
+{
+    BSP_DisplayNumber(ActualTemp);
+}
 
-            if (BSP_ButtonEnter_Read() == 0) {
-                BSP_DisplayNumber(SetPoint);                  
-            } 
-            else {
-                BSP_DisplayNumber(ActualTemp);      
-            }
-            BSP_DisplayTask(); /* Draw numbers normally */
-        }
-				
-        /* Always run the multiplexing for the display */
-        //BSP_DisplayTask();
+  break;
+ 
 
-        /* 4. Button Logic */
+//    case STATE_EDIT_SETPOINT:
+//        break;
+
+   case STATE_SENSOR_ERROR:
+
+    GPIOA->DATAOUTSET = (1 << 7);
+	 
+if (BSP_ButtonEnter_Read() == 0)
+{
+    BSP_DisplayNumber(SetPoint);
+}
+
+else 
+	
+{
+	 BSP_DisplayDashes();
+}
+    GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+    GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+
+   
+
+    if(temp_state == TEMP_STATE_OK)
+    {
+        State = STATE_NORMAL;
+    }
+
+    break;
+}
+ 
+			
+       
+
+
+//               if(temp_state != TEMP_STATE_OK)
+//{
+//    GPIOA->DATAOUTSET = (1 << 7);
+
+//    if(fan_started == 0)
+//    {
+//        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+//        GPIOA->DATAOUTSET = COOL_PIN_MSK;
+
+//        startup_counter++;
+
+//        if(startup_counter > 10000)
+//        {
+//            GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+//            fan_started = 1;
+//        }
+//    }
+//    else
+//    {
+//        /* Real sensor fault */
+//        GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+//        GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+//    }
+//}
+//        else
+//        {
+//            GPIOA->DATAOUTCLR = (1 << 7); 
+
+//            if(ActualTemp < SetPoint) {
+//                GPIOA->DATAOUTSET = HEAT_PIN_MSK;
+//                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+//            }
+//            else if(ActualTemp > SetPoint) {
+//                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+//                GPIOA->DATAOUTSET = COOL_PIN_MSK;
+//            }
+//            else {
+//                GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
+//                GPIOA->DATAOUTCLR = COOL_PIN_MSK;
+//            }
+
+//            if (BSP_ButtonEnter_Read() == 0) {
+//                BSP_DisplayNumber(SetPoint);                  
+//            } 
+//            else {
+//                BSP_DisplayNumber(ActualTemp);      
+//            }
+//            BSP_DisplayTask(); /* Draw numbers normally */
+//        }
+//				
+//        /* Always run the multiplexing for the display */
+//        //BSP_DisplayTask();
+
+//        /* 4. Button Logic */
+if(State == STATE_NORMAL || State== STATE_SENSOR_ERROR)
+{
         if(BSP_ButtonEnter_Read() == 0)
         {
            
@@ -180,6 +275,7 @@ int main(void)
         } 
 				
 				Delay(10000);
+			}
 				
     }
 }
