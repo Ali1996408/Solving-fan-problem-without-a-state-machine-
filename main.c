@@ -78,7 +78,7 @@ int main(void)
 
 			uint8_t temp_state = TempSensor_GetState();
         adc_timer++;
-        if (adc_timer >= 1000) 
+        if (adc_timer >= 2000) 
         {
             adc_timer = 0;
             TempSensor_Update(); 
