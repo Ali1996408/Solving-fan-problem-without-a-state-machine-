@@ -13,4 +13,5 @@ uint8_t TempSensor_GetState(void);
 void TempSensor_Update(void);
 float TempSensor_GetTempFloat(void);
 uint8_t TempSensor_GetState(void);
+extern float coefficient;
 #endif

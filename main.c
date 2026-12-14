@@ -12,7 +12,7 @@
 #include "bsp.h"
 #include "flash_storage.h"
 #include "temp_sensor.h"
-
+#include <stdlib.h>
 
 typedef enum
 {
@@ -78,7 +78,7 @@ int main(void)
 
 			uint8_t temp_state = TempSensor_GetState();
         adc_timer++;
-        if (adc_timer >= 2000) 
+        if (adc_timer >= 3000) 
         {
             adc_timer = 0;
             TempSensor_Update(); 
@@ -93,7 +93,7 @@ switch(State)
 
     startup_counter++;
 
-    if(startup_counter > 10000)
+    if(startup_counter > 100000)
     {
         GPIOA->DATAOUTCLR = COOL_PIN_MSK;
         State = STATE_NORMAL;
@@ -111,11 +111,12 @@ switch(State)
               break;
 
     }
-		if(ActualTemp < SetPoint) {
+		if(ActualTemp < (SetPoint)) {
     GPIOA->DATAOUTSET = HEAT_PIN_MSK;
     GPIOA->DATAOUTCLR = COOL_PIN_MSK;
 }
-else if(ActualTemp > SetPoint) {
+		// kamera khranenie can't be bellow 2 degrees that's why we force it to get to 1.9
+else if(ActualTemp > (SetPoint-1))  {
     GPIOA->DATAOUTCLR = HEAT_PIN_MSK;
     GPIOA->DATAOUTSET = COOL_PIN_MSK;
 }
@@ -273,6 +274,18 @@ if(State == STATE_NORMAL || State== STATE_SENSOR_ERROR)
             }
             last_enter = enter_now;
         } 
+				
+				
+				//adoptive filter make coefficient 0.2f if the difference is more than 1 degree if not 0.9 
+				if (abs(SetPoint-ActualTemp)>10)
+					
+				{
+					coefficient=0.2f;
+				}
+				else
+				{
+					coefficient=0.7f;
+				}
 				
 				Delay(10000);
 			}
